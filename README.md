@@ -5,8 +5,10 @@ SNPShot adalah aplikasi web untuk menyusun dan menjalankan pipeline *variant cal
 Aplikasi ini dikembangkan untuk proyek mata kuliah Teori dan Aplikasi Bioinformatika. Cakupan saat ini adalah *short reads* Illumina, satu isolat haploid per pipeline, dan studi kasus *Escherichia coli*. Referensi dapat berasal dari strain yang berbeda selama FASTA dan GFF3 berasal dari assembly yang sama.
 
 ## Anggota Kelompok
-M0603251028	Rahmat Oktavian (Ilmu Komputer) 
+M0603251028	Rahmat Oktavian (Ilmu Komputer)
+
 P0501251011	Muh. Farij (Biotech)
+
 F0602251029	Hamidatul Mubayyinah (Ilmu Pangan)
 
 ## Instalasi dari GitHub
