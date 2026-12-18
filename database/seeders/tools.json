@@ -1,0 +1,346 @@
+[
+  {
+    "step_key": "qc",
+    "step_name": "QC",
+    "description": "Laporan kualitas reads; FASTQ tetap menjadi input trimming.",
+    "key": "fastqc",
+    "name": "FastQC",
+    "runtime": "native",
+    "source_url": "https://www.bioinformatics.babraham.ac.uk/projects/fastqc/",
+    "parameter_schema": {
+      "threads": {
+        "label": "Threads",
+        "type": "integer",
+        "default": 4,
+        "min": 1,
+        "max": 64
+      }
+    },
+    "default_parameters": {
+      "threads": 4
+    }
+  },
+  {
+    "step_key": "trimming",
+    "step_name": "Trimming",
+    "description": "Pemotongan adapter dan basa berkualitas rendah.",
+    "key": "trimmomatic",
+    "name": "Trimmomatic",
+    "runtime": "java",
+    "source_url": "https://github.com/usadellab/Trimmomatic",
+    "parameter_schema": {
+      "threads": {
+        "label": "Threads",
+        "type": "integer",
+        "default": 4,
+        "min": 1,
+        "max": 64
+      },
+      "leading": {
+        "label": "Leading quality",
+        "type": "integer",
+        "default": 3,
+        "min": 0,
+        "max": 60
+      },
+      "trailing": {
+        "label": "Trailing quality",
+        "type": "integer",
+        "default": 3,
+        "min": 0,
+        "max": 60
+      },
+      "window": {
+        "label": "Sliding window",
+        "type": "integer",
+        "default": 4,
+        "min": 1,
+        "max": 100
+      },
+      "quality": {
+        "label": "Minimum base quality",
+        "type": "integer",
+        "default": 0,
+        "min": 0,
+        "max": 60
+      },
+      "min_length": {
+        "label": "Minimum read length",
+        "type": "integer",
+        "default": 36,
+        "min": 1,
+        "max": 10000
+      }
+    },
+    "default_parameters": {
+      "threads": 4,
+      "leading": 3,
+      "trailing": 3,
+      "window": 4,
+      "quality": 0,
+      "min_length": 36
+    }
+  },
+  {
+    "step_key": "trimming",
+    "step_name": "Trimming",
+    "description": "",
+    "key": "cutadapt",
+    "name": "Cutadapt",
+    "runtime": "native",
+    "source_url": "https://cutadapt.readthedocs.io/",
+    "parameter_schema": {
+      "threads": {
+        "label": "Threads",
+        "type": "integer",
+        "default": 4,
+        "min": 1,
+        "max": 64
+      },
+      "quality": {
+        "label": "Minimum base quality",
+        "type": "integer",
+        "default": 20,
+        "min": 0,
+        "max": 60
+      },
+      "min_length": {
+        "label": "Minimum read length",
+        "type": "integer",
+        "default": 36,
+        "min": 1,
+        "max": 10000
+      },
+      "adapter_r1": {
+        "label": "Adapter R1",
+        "type": "string",
+        "default": "",
+        "max": 500
+      },
+      "adapter_r2": {
+        "label": "Adapter R2",
+        "type": "string",
+        "default": "",
+        "max": 500
+      }
+    },
+    "default_parameters": {
+      "threads": 4,
+      "quality": 20,
+      "min_length": 36,
+      "adapter_r1": "",
+      "adapter_r2": ""
+    }
+  },
+  {
+    "step_key": "alignment",
+    "step_name": "Alignment",
+    "description": "Mapping FASTQ ke FASTA referensi.",
+    "key": "bowtie2",
+    "name": "Bowtie2",
+    "runtime": "native",
+    "source_url": "https://bowtie-bio.sourceforge.net/bowtie2/",
+    "parameter_schema": {
+      "threads": {
+        "label": "Threads",
+        "type": "integer",
+        "default": 4,
+        "min": 1,
+        "max": 64
+      }
+    },
+    "default_parameters": {
+      "threads": 4
+    }
+  },
+  {
+    "step_key": "alignment",
+    "step_name": "Alignment",
+    "description": "",
+    "key": "bwa",
+    "name": "BWA-MEM",
+    "runtime": "native",
+    "source_url": "https://github.com/lh3/bwa",
+    "parameter_schema": {
+      "threads": {
+        "label": "Threads",
+        "type": "integer",
+        "default": 4,
+        "min": 1,
+        "max": 64
+      }
+    },
+    "default_parameters": {
+      "threads": 4
+    }
+  },
+  {
+    "step_key": "binary_alignment",
+    "step_name": "Binary Alignment",
+    "description": "Konversi SAM, sorting BAM, indexing, dan statistik.",
+    "key": "samtools",
+    "name": "samtools",
+    "runtime": "native",
+    "source_url": "https://www.htslib.org/",
+    "parameter_schema": {
+      "threads": {
+        "label": "Threads",
+        "type": "integer",
+        "default": 4,
+        "min": 1,
+        "max": 64
+      }
+    },
+    "default_parameters": {
+      "threads": 4
+    }
+  },
+  {
+    "step_key": "calling",
+    "step_name": "Calling",
+    "description": "Variant calling haploid dari BAM terurut.",
+    "key": "bcftools_call",
+    "name": "bcftools mpileup + call",
+    "runtime": "native",
+    "source_url": "https://www.htslib.org/",
+    "parameter_schema": {
+      "threads": {
+        "label": "Threads",
+        "type": "integer",
+        "default": 4,
+        "min": 1,
+        "max": 64
+      },
+      "mapping_quality": {
+        "label": "Minimum mapping quality",
+        "type": "integer",
+        "default": 20,
+        "min": 0,
+        "max": 60
+      },
+      "base_quality": {
+        "label": "Minimum base quality",
+        "type": "integer",
+        "default": 20,
+        "min": 0,
+        "max": 60
+      },
+      "ploidy": {
+        "label": "Ploidy",
+        "type": "integer",
+        "default": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "default_parameters": {
+      "threads": 4,
+      "mapping_quality": 20,
+      "base_quality": 20,
+      "ploidy": 1
+    }
+  },
+  {
+    "step_key": "calling",
+    "step_name": "Calling",
+    "description": "",
+    "key": "freebayes",
+    "name": "FreeBayes",
+    "runtime": "native",
+    "source_url": "https://github.com/freebayes/freebayes",
+    "parameter_schema": {
+      "mapping_quality": {
+        "label": "Minimum mapping quality",
+        "type": "integer",
+        "default": 20,
+        "min": 0,
+        "max": 60
+      },
+      "base_quality": {
+        "label": "Minimum base quality",
+        "type": "integer",
+        "default": 20,
+        "min": 0,
+        "max": 60
+      },
+      "ploidy": {
+        "label": "Ploidy",
+        "type": "integer",
+        "default": 1,
+        "min": 1,
+        "max": 1
+      },
+      "min_alt_fraction": {
+        "label": "Minimum alternate fraction",
+        "type": "number",
+        "default": 0.2,
+        "min": 0,
+        "max": 1
+      }
+    },
+    "default_parameters": {
+      "mapping_quality": 20,
+      "base_quality": 20,
+      "ploidy": 1,
+      "min_alt_fraction": 0.2
+    }
+  },
+  {
+    "step_key": "filtering",
+    "step_name": "Filtering",
+    "description": "Filter VCF dengan kedalaman INFO/DP dan QUAL.",
+    "key": "bcftools_filter",
+    "name": "bcftools filter",
+    "runtime": "native",
+    "source_url": "https://www.htslib.org/",
+    "parameter_schema": {
+      "min_depth": {
+        "label": "Minimum INFO/DP",
+        "type": "integer",
+        "default": 10,
+        "min": 0,
+        "max": 1000000
+      },
+      "min_qual": {
+        "label": "Minimum QUAL",
+        "type": "integer",
+        "default": 30,
+        "min": 0,
+        "max": 1000000
+      }
+    },
+    "default_parameters": {
+      "min_depth": 10,
+      "min_qual": 30
+    }
+  },
+  {
+    "step_key": "annotation",
+    "step_name": "Annotation",
+    "description": "Bangun database snpEff dari FASTA + GFF3 yang sama dengan referensi.",
+    "key": "snpeff",
+    "name": "snpEff",
+    "runtime": "java",
+    "source_url": "https://pcingola.github.io/SnpEff/",
+    "parameter_schema": {
+      "memory_gb": {
+        "label": "Java maximum RAM (GB)",
+        "type": "integer",
+        "default": 4,
+        "min": 1,
+        "max": 64
+      },
+      "upstream_downstream": {
+        "label": "Upstream/downstream length",
+        "type": "integer",
+        "default": 500,
+        "min": 0,
+        "max": 10000
+      }
+    },
+    "default_parameters": {
+      "memory_gb": 4,
+      "upstream_downstream": 500
+    }
+  }
+]
